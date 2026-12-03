@@ -45,6 +45,8 @@ pages = {
 
 # Sidebar navigation
 with st.sidebar:
+    dark_mode = st.toggle("🌙 Dark mode", key="dark_mode")
+    st.markdown("---")
     st.image(
         str(Path(__file__).parent / "assets" / "sea_level_rise.png"),
         caption="Sea level rise",
@@ -58,6 +60,58 @@ with st.sidebar:
         list(pages.keys()),
         key="nav_page",
         label_visibility="collapsed",
+    )
+
+if dark_mode:
+    st.markdown(
+        """
+        <style>
+        [data-testid="stAppViewContainer"], .stApp {
+            background: #0e1117;
+            color: #e6edf3;
+        }
+        [data-testid="stSidebar"] {
+            background: #161b22;
+        }
+        [data-testid="stHeader"] {
+            background: rgba(14, 17, 23, 0.85);
+        }
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li,
+        [data-testid="stMarkdownContainer"] label,
+        h1, h2, h3, h4, h5, h6, p, label, .stCaption {
+            color: #e6edf3;
+        }
+        a { color: #79c0ff !important; }
+        [data-testid="stMetric"],
+        [data-testid="stExpander"],
+        [data-testid="stAlert"] {
+            background-color: #161b22;
+            border-color: #30363d;
+        }
+        [data-testid="stPlotlyChart"] .bg {
+            fill: #0e1117 !important;
+        }
+        [data-testid="stPlotlyChart"] .plotbg {
+            fill: #111820 !important;
+        }
+        [data-testid="stPlotlyChart"] .gridlayer path,
+        [data-testid="stPlotlyChart"] .zerolinelayer path {
+            stroke: #303a46 !important;
+        }
+        [data-testid="stPlotlyChart"] .xtick text,
+        [data-testid="stPlotlyChart"] .ytick text,
+        [data-testid="stPlotlyChart"] .gtitle,
+        [data-testid="stPlotlyChart"] .legend text {
+            fill: #e6edf3 !important;
+        }
+        [data-testid="stPlotlyChart"] .legend rect {
+            fill: #161b22 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
     )
 
 # ── Render selected page
