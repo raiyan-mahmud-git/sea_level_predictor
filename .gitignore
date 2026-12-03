@@ -37,6 +37,7 @@ htmlcov/
 sea_level_plot.png
 *.png
 *.pdf
+!assets/sea_level_rise.png
 
 # IDEs
 .vscode/

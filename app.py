@@ -12,6 +12,8 @@ Uses st.navigation (Streamlit ≥ 1.36) to define four pages:
 Page config is set here once (must be the first Streamlit call in the script).
 """
 
+from pathlib import Path
+
 import streamlit as st
 
 # Page config
@@ -44,8 +46,8 @@ pages = {
 # Sidebar navigation
 with st.sidebar:
     st.image(
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Sea_level_rise_observations.svg/640px-Sea_level_rise_observations.svg.png",
-        caption="Global mean sea level rise (NASA)",
+        str(Path(__file__).parent / "assets" / "sea_level_rise.png"),
+        caption="Sea level rise",
         use_container_width=True,
     )
     st.markdown("---")
